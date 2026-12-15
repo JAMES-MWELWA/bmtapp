@@ -1,9 +1,26 @@
 {
   "home_content_enabled": true,
   "featured_applications_enabled": true,
-  "announcements_enabled": true,
+  "announcements_enabled": false,
   "services_enabled": false,
-  "featured_applications": [],
+  "featured_applications": [
+    {
+      "id": 1,
+      "title": "Business Management",
+      "description": "Manage your business operations.",
+      "image": "images/application-1.png",
+      "enabled": true,
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "title": "Financial Management",
+      "description": "Manage your business finances.",
+      "image": "images/application-2.png",
+      "enabled": true,
+      "display_order": 2
+    }
+  ],
   "announcements": [],
   "services": []
 }
