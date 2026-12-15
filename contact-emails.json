@@ -1,0 +1,12 @@
+{
+  "email_enabled": true,
+  "email_addresses": [
+    {
+      "id": 1,
+      "name": "Support",
+      "email": "support@bmt.co.zm",
+      "enabled": true,
+      "display_order": 1
+    }
+  ]
+}
