@@ -8,7 +8,7 @@
       "id": 1,
       "title": "Business Management",
       "description": "Manage your business operations.",
-      "image": "images/application-1.png",
+      "image": "images/application.jpg",
       "enabled": true,
       "display_order": 1
     },
@@ -16,7 +16,7 @@
       "id": 2,
       "title": "Financial Management",
       "description": "Manage your business finances.",
-      "image": "images/application-2.png",
+      "image": "images/application 2.jpg",
       "enabled": true,
       "display_order": 2
     }
