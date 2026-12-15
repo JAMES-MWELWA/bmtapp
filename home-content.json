@@ -8,7 +8,7 @@
       "id": 1,
       "title": "Business Management",
       "description": "Manage your business operations.",
-      "image": "images/application.jpg",
+      "image": "images/appication.jpg",
       "enabled": true,
       "display_order": 1
     },
