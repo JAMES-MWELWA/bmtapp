@@ -5,7 +5,7 @@ This repository contains the public files used by Business Management Tools
 
 GitHub Pages hosts the privacy policy and the JSON configuration used by
 bmtApp version 1.0.2. This is not the Flutter application source repository.
-Supported content and office details can be updated here without rebuilding
+Supported content, office details and contact numbers can be updated here without rebuilding
 the Android app.
 
 ## 1. Important links
@@ -15,6 +15,7 @@ the Android app.
 | Privacy policy | https://james-mwelwa.github.io/bmtapp/ |
 | Home content JSON | https://james-mwelwa.github.io/bmtapp/home-content.json |
 | Office location JSON | https://james-mwelwa.github.io/bmtapp/office-location.json |
+| Contact numbers JSON | https://james-mwelwa.github.io/bmtapp/contact-numbers.json |
 | Flutter source (1.0.2) | [BMT_APP-VERSION3](https://github.com/JAMES-MWELWA/BMT_APP-VERSION3) |
 | BMT website | https://www.bmt.co.zm/ |
 | Company website | https://kls.co.zm/ |
@@ -29,14 +30,15 @@ bmtapp/
 ├── index.html              # Public privacy policy
 ├── home-content.json       # Explore BMT and optional services
 ├── office-location.json    # Find us button and office details
+├── contact-numbers.json    # Call BMT numbers and visibility
 ├── images/
 │   └── .gitkeep            # Keeps the image directory in Git
 └── README.md              # This management guide
 ```
 
-The image directory currently contains only .gitkeep. The configured
-application-1.png and application-2.png images still need to be uploaded
-and verified.
+The home-content configuration currently references `images/appication.jpg`
+and `images/application 2.jpg`. Keep the exact filenames and verify live
+image delivery after deployment.
 
 ## 3. Controlling Explore BMT
 
@@ -75,7 +77,7 @@ a section is disabled. The app expects them to be present.
       "id": 1,
       "title": "Business Management",
       "description": "Manage your business operations.",
-      "image": "images/application-1.png",
+      "image": "images/appication.jpg",
       "enabled": true,
       "display_order": 1
     },
@@ -83,7 +85,7 @@ a section is disabled. The app expects them to be present.
       "id": 2,
       "title": "Financial Management",
       "description": "Manage your business finances.",
-      "image": "images/application-2.png",
+      "image": "images/application 2.jpg",
       "enabled": true,
       "display_order": 2
     }
@@ -141,7 +143,7 @@ In version 1.0.2, the app checks the BMT website during loading and waits at
 appear as soon as valid enabled remote configuration is available, even
 before the loading bar reaches 100%.
 
-The slides rotate every five seconds while the app is in the foreground.
+The slides rotate every two seconds while the app is in the foreground.
 Users can swipe or use the previous/next arrows when multiple items exist.
 The rotation interval and loading checkpoint are defined in the Flutter
 source, not in this repository's JSON.
@@ -183,11 +185,70 @@ button, set find_us_enabled to false.
 
 The app retrieves office details when the Contact page opens or the app resumes.
 If configuration is unavailable, disabled or invalid, Find us is hidden;
-Call BMT and Email BMT remain available on Contact. Opening the map is optional
+Email BMT remains available, while Call BMT depends on its own configuration. Opening the map is optional
 and requires user confirmation. The feature displays a public office address
 rather than obtaining the user's device location.
 
-## 5. Updating the privacy policy
+## 5. Controlling Call BMT
+
+Open [contact-numbers.json](contact-numbers.json).
+
+Current configuration:
+
+```json
+{
+  "call_enabled": true,
+  "phone_numbers": [
+    {
+      "id": 1,
+      "name": "MTN",
+      "number": "+260966220415",
+      "enabled": true,
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "name": "Airtel",
+      "number": "+260975293730",
+      "enabled": true,
+      "display_order": 2
+    }
+  ]
+}
+```
+
+| Field | Purpose |
+| --- | --- |
+| call_enabled | Master switch; false hides Call BMT |
+| id | Unique positive integer for each contact |
+| name | Network or contact name shown in the popup (non-empty, max 100 characters) |
+| number | International telephone number: leading + and 7–15 digits, no spaces or extensions |
+| enabled | Boolean controlling whether the individual number appears |
+| display_order | Nonnegative integer; smaller values appear first, ID breaks ties |
+
+To edit a number or its label, change the number or name field. To add a
+contact, append another object to phone_numbers with a new ID and separate
+it from the preceding object with a comma. Set enabled to false to hide
+one number, or call_enabled to false to hide the whole Call BMT action.
+Remove entries to delete them; an empty enabled list also hides Call BMT.
+The popup design stays the same, with scrolling available for longer lists.
+
+Commit changes to main and confirm the Pages deployment. Then reopen
+Contact or resume the app while online to retrieve the new configuration.
+Once version 1.0.2 with this functionality is installed, these supported
+edits do not require a new AAB.
+
+### Offline behaviour
+
+The app attempts a fresh download first. On failure, it uses the last
+valid snapshot saved privately on Android or in browser localStorage.
+A valid disable or empty list replaces the previously saved enabled numbers.
+Malformed JSON cannot overwrite the valid cache. Without a valid cache,
+Call BMT is hidden. Offline devices cannot learn about remote changes until
+their next successful retrieval. Clearing app/browser data removes the
+persistent cache; Edge storage is specific to the site origin.
+
+## 6. Updating the privacy policy
 
 The public policy is stored in [index.html](index.html), last updated
 13 December 2026 in the current file.
@@ -206,10 +267,10 @@ the privacy policy displayed on GitHub Pages.
 
 Before releasing version 1.0.2, review the policy and Play Console Data safety
 information against the new remote configuration, image downloads, Maps
-and Google Play integrations, and local update marker. This README does not
+and Google Play integrations, local update marker and public contact-number cache. This README does not
 modify the existing policy or certify compliance.
 
-## 6. Publishing changes through GitHub
+## 7. Publishing changes through GitHub
 
 ### Edit files in the browser
 
@@ -255,16 +316,20 @@ git push origin main
 Use the appropriate filename for other changes. Never add private signing
 keys, passwords, personal data or secret configuration to this public repository.
 
-## 7. Verification checklist
+## 8. Verification checklist
 
 - [ ] GitHub Pages deployment completed successfully.
 - [ ] Privacy policy opens at the existing public URL.
-- [ ] Both JSON endpoints open and contain valid JSON.
+- [ ] All three JSON endpoints open and contain valid JSON.
 - [ ] Referenced slideshow images are uploaded and load at their public URLs.
 - [ ] Master and individual section switches work on version 1.0.2.
 - [ ] Slides appear in the intended order and rotate correctly.
 - [ ] Find us shows the correct company name, address and Maps destination.
 - [ ] Disabling Find us hides only that button.
+- [ ] Call BMT shows the correct enabled contacts in order.
+- [ ] Contact edits, additions and disable settings appear after refresh.
+- [ ] Cached contact numbers remain available offline after a successful download.
+- [ ] A successfully retrieved disable remains effective offline.
 - [ ] Unavailable remote content does not prevent normal website launch.
 - [ ] Restore any switches changed temporarily for testing.
 
@@ -276,7 +341,7 @@ Reopen or resume the app; refresh after a connection failure if necessary.
 Repository files have been inspected, but live Pages delivery and Android
 runtime behaviour still require testing.
 
-## 8. What cannot be changed from this repository?
+## 9. What cannot be changed from this repository?
 
 Changes to loading timing, the 17% checkpoint, slideshow rotation speed,
 button design, app version, Google Play update detection and the update
