@@ -1,0 +1,9 @@
+{
+  "home_content_enabled": true,
+  "featured_applications_enabled": true,
+  "announcements_enabled": true,
+  "services_enabled": false,
+  "featured_applications": [],
+  "announcements": [],
+  "services": []
+}
