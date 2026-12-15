@@ -181,9 +181,9 @@ with the correct Google Maps sharing link. Confirm the link opens the
 intended destination before publishing. To temporarily remove the Find us
 button, set find_us_enabled to false.
 
-The app retrieves office details when About opens or the app resumes.
+The app retrieves office details when the Contact page opens or the app resumes.
 If configuration is unavailable, disabled or invalid, Find us is hidden;
-the remaining About actions continue to work. Opening the map is optional
+Call BMT and Email BMT remain available on Contact. Opening the map is optional
 and requires user confirmation. The feature displays a public office address
 rather than obtaining the user's device location.
 
