@@ -1,0 +1,19 @@
+{
+  "call_enabled": true,
+  "phone_numbers": [
+    {
+      "id": 1,
+      "name": "MTN",
+      "number": "+260966220415",
+      "enabled": true,
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "name": "Airtel",
+      "number": "+260975293730",
+      "enabled": true,
+      "display_order": 2
+    }
+  ]
+}
