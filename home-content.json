@@ -20,6 +20,14 @@
       "enabled": true,
       "display_order": 2
     }
+    {
+      "id": 3,
+      "title": "Control Who See You Business",
+      "description": "Manage your business with BMT.",
+      "image": "images/application 3.jpg",
+      "enabled": true,
+      "display_order": 3
+    }
   ],
   "announcements": [],
   "services": []
