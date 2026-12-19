@@ -27,6 +27,14 @@
       "image": "images/application 3.jpg",
       "enabled": true,
       "display_order": 3
+    },
+    {
+      "id": 4,
+      "title": "Stay Safe",
+      "description": "Protect your delivery workspace.",
+      "image": "images/application 4.jpg",
+      "enabled": true,
+      "display_order": 4
     }
   ],
   "announcements": [],
