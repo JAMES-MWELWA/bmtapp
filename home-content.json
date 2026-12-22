@@ -30,8 +30,8 @@
     },
     {
       "id": 4,
-      "title": "Stay Safe",
-      "description": "Protect your delivery workspace.",
+      "title": " MapTax",
+      "description": "Did you know you can generate multiple invoices, Follow this step-by-step guide.",
       "image": "images/application 4.jpg",
       "enabled": true,
       "display_order": 4
