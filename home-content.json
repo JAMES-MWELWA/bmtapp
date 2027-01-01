@@ -33,7 +33,7 @@
       "id": 4,
       "title": "Publish Newsletters",
       "description": "Publish newsletters directly from MapTax.",
-      "image": "images/application.jpg",
+      "image": "images/appication.jpg",
       "enabled": true,
       "display_order": 4
     }
