@@ -8,33 +8,26 @@
       "id": 1,
       "title": "Business Management",
       "description": "Manage your business operations.",
-      "image": "images/appication.jpg",
+      "image": "images/application 5.jpg",
       "enabled": true,
       "display_order": 1
     },
+
     {
       "id": 2,
-      "title": "Financial Management",
-      "description": "Manage your business finances.",
-      "image": "images/application 2.jpg",
+      "title": "MapTax",
+      "description": "Did you know you can generate multiple invoices, Follow this step-by-step guide.",
+      "image": "images/application 4.jpg",
       "enabled": true,
       "display_order": 2
     },
-    {
+     {
       "id": 3,
-      "title": "Control Who See You Business",
+      "title": "Control Who Sees Your Business",
       "description": "Manage your business with BMT.",
       "image": "images/application 3.jpg",
       "enabled": true,
       "display_order": 3
-    },
-    {
-      "id": 4,
-      "title": " MapTax",
-      "description": "Did you know you can generate multiple invoices, Follow this step-by-step guide.",
-      "image": "images/application 4.jpg",
-      "enabled": true,
-      "display_order": 4
     }
   ],
   "announcements": [],
