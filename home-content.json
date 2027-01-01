@@ -1,5 +1,5 @@
 {
-  "home_content_enabled": false,
+  "home_content_enabled": true,
   "featured_applications_enabled": true,
   "announcements_enabled": false,
   "services_enabled": false,
